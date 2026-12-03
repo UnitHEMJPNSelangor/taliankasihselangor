@@ -356,6 +356,8 @@ async function submitForm(){
   const configReady=GOOGLE.formAction && Object.values(GOOGLE.fieldIds).some(Boolean);
   if(configReady){
     const fd=new FormData();
+    // Google Form has three sequential sections.
+    fd.append('pageHistory','0,1,2');
     const val=n=>form.elements[n]?.value||'';
     const vals=n=>[...form.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value);
     const add=(key,value)=>{const id=GOOGLE.fieldIds[key];if(id){ if(Array.isArray(value)) value.forEach(v=>fd.append(id,v)); else fd.append(id,value); }};
